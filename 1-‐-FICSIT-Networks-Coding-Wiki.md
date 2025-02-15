@@ -5,6 +5,9 @@ In addition to reading data from machines, Lua code can be used to adjust machin
 
 The mod introduces a Network Manager hand-held device players use to inspect objects in the game by pointing at them. Doing so provides the UUID of the object and offers an opportunity to give the object a nickname.  This data is used in one of three ways to set up the proxies to game objects in Satisfactory. Each object has a variety of parameters and functions that are documented in-game in the Reflection Viewer also accessible using the Network Manager and at FIN's in-game Computer console.
 
+# Networking Objects
+Before anything can be done with FIN, you must build a computer and connect it to other machines in the game using Network Cable. The FIN Network Cable connects to the computer, network poles, and then to individual machines, containers, or other objects. For those having power connectors, the LAN cable typically attaches there. On objects that don't have power connectors, like containers, FIN adds a connector.  Start by building your computer, adding subcomponents, and connecting objects you wish to monitor or control using Network Cable and Network Poles.
+
 # Accessing Game Objects
 Game objects like machines, containers, fluid buffers, switches, signs, trains, and more can be accessed by setting up proxy variables in the Lua code, then reading or setting their values.
 
