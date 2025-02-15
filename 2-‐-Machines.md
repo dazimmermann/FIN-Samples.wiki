@@ -1,7 +1,7 @@
 # Machine Monitoring and Control
 
 ## Standby Mode
-Factory machines ("buildings") can be turned on and off using Standby mode.  Standby means to halt production, so when Standby is true, the machine is not running and false means it should run.
+Factory machines ("buildings") can be turned on and off using Standby mode.  Standby means to halt production, so when Standby is true, the machine is not running and false means it should run.  In other words, run = not standby
 
 
 
