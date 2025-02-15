@@ -11,6 +11,8 @@ print(MyMachine.standby) --outputs _false_, because standby is false by default 
 
 MyMachine.standby = true --turns on standby, so the machine does not run
 print(MyMachine.standby) --outputs _true_ because the Lua code changed the standby setting
+
+MyMachine.standby = false --return machine to default standby status of false (run)
 ```
 
 ## Recipes
