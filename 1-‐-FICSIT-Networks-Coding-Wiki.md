@@ -28,7 +28,7 @@ MyAwesomeSink = component.proxy("EA38687645A81246EF06EDAB275EE1362")
 ```
 
 ## Access by Nickname set using Network Manager Tool
-To use this method, you must first set a nickname on your object in using the Network Manager Tool.  Here we set a nickname for an Awesome Sink.
+To use this method, you must first use the Network Manager and click on the object, then type in a nickname.  Here we set the nickname to "Awesome Sink Nickname", then we can access the machine in Lua like this:
 
 ```lua
 --accessing a single instance by the nickname CtrlRoomScreen
