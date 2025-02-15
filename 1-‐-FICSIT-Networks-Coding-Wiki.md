@@ -18,7 +18,7 @@ AllMyGPUs = computer.getPCIDevices(classes.GPUT1)
 MyScreen = component.proxy(component.findComponent(classes.Screen))[1]
 ```
 ## Access by UUID
-The UUID is a unique ID assigned by the game to each item that can be viewed using the FIN Network Manager Tool. When viewing it looks like this:
+The UUID is a universally unique ID assigned by the game to each item that can be viewed using the FIN Network Manager Tool. When viewing it looks like this:
 
 ![Nickname Example](https://github.com/dazimmermann/FIN-Samples/blob/main/images/Nickname-Example.png)
 
