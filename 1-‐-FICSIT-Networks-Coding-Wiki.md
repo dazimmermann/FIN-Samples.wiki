@@ -26,7 +26,7 @@ MyControlpanel = component.proxy("6DBDCA864CC1B930E0B2C8A7F2379E12")
 ## Access by Nickname set using Network Manager Tool
 To use this method, you must first set a nickname on your object in using the Network Manager Tool.  Here we set a nickname for an Awesome Sink.
 
-![Nickname Example](https://github.com/dazimmermann/FIN-Samples/blob/main/images/Nickname-Example.png)
+![Nickname Example](https://github.com/dazimmermann/FIN-Samples/blob/main/images/Nickname-Example2.png)
 
 ```lua
 --accessing a single instance by the nickname CtrlRoomScreen
