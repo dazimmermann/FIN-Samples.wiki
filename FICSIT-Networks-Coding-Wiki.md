@@ -8,25 +8,23 @@ The mod introduces a Network Manager hand-held device players use to inspect obj
 # Accessing Game Objects
 Game objects like machines, containers, fluid buffers, switches, signs, trains, and more can be accessed by setting up proxy variables in the Lua code, then reading or setting their values.
 
-
-
-
-
-
-
 ## Access by Object Classes
 ```lua 
----accessing a vanilla sign using the classes method, most generalized method
-local statussign = component.proxy(component.findComponent(classes.Build_StandaloneWidgetSign_Large_C))[1]
-```
+-- multiple instances of the same class of game object can be placed in table for access
+AllMyGPUs = {}
+AllMyGPUs = computer.getPCIDevices(classes.GPUT1)
 
+-- a single instance can be accessed by doing the same, but specifying the table offset after the parenthesis
+MyScreen = component.proxy(component.findComponent(classes.Screen))[1]
+```
 ## Access by UUID
 ```lua
----accessing a  using the UUID, specific to one item in the game
-local controlpanel = component.proxy("6DBDCA864CC1B930E0B2C8A7F2379E12")
+---accessing a single instance using the UUID obtained by selecting the object with the Network Manager tool
+MyControlpanel = component.proxy("6DBDCA864CC1B930E0B2C8A7F2379E12")
 ```
 
-## Access by Nickname
+## Access by Nickname set using Network Manager Tool
 ```lua
---accessing 
+--accessing a single instance by the nickname CtrlRoomScreen
+MyScreen = component.proxy(component.findComponent("CtrlRoomScreen"))[1]
 ```
