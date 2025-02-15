@@ -10,4 +10,32 @@ function AddQueue(thisTrack) --adds track to both the list and hashIndex queue, 
         trackList[thisTrack.hash] = thisTrack --permanently store the track in the trackList
     end
 end
+
+--Lets start by finding the station connected to the computer
+local station = component.proxy(component.findComponent(classes.TrainPlatform))[1]
+local stations = station:getTrackGraph():getStations()
+
+AddQueue(stations[1]:getTrackPos()) --we only need the first station
+
+while (#hashIndex>0) do --the hashIndex starts with 1 track but expands, then eventually empties
+    -- take the first track in the AddQueue and get its connections on both ends of the rail
+    local currenttrack = trackList[hashIndex[1]] --always the first one, because we're removing explored hashes from the top
+    --get all tracks connected to either end fo the current track
+    local conns0 = currenttrack:getConnection(0):GetConnections()
+    local conns1 = currenttrack:getConnection(1):GetConnections()  
+    --iterate through the connections and add them to the hashIndex table (and the trackList)
+    for _,c in pairs(conns0) do
+      AddQueue(c:getTrackPos())
+    end
+    for _,c in pairs(conns1) do
+      AddQueue(c:getTrackPos())
+    end
+    --remove this track hash from the hashIndex because we're done processing it
+    table.remove(hashIndex,1)
+end
+
+--print the hashes for all the tracks to prove they're in the list
+for _,t in pairs(trackList) do
+     print(t.hash)
+end
 ```
