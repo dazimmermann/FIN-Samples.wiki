@@ -18,15 +18,17 @@ AllMyGPUs = computer.getPCIDevices(classes.GPUT1)
 MyScreen = component.proxy(component.findComponent(classes.Screen))[1]
 ```
 ## Access by UUID
+The UUID is a unique ID assigned by the game to each item that can be viewed using the FIN Network Manager Tool. When viewing it looks like this:
+
+![Nickname Example](https://github.com/dazimmermann/FIN-Samples/blob/main/images/Nickname-Example.png)
+
 ```lua
 ---accessing a single instance using the UUID obtained by selecting the object with the Network Manager tool
-MyControlpanel = component.proxy("6DBDCA864CC1B930E0B2C8A7F2379E12")
+MyAwesomeSink = component.proxy("EA38687645A81246EF06EDAB275EE1362")
 ```
 
 ## Access by Nickname set using Network Manager Tool
 To use this method, you must first set a nickname on your object in using the Network Manager Tool.  Here we set a nickname for an Awesome Sink.
-
-![Nickname Example](https://github.com/dazimmermann/FIN-Samples/blob/main/images/Nickname-Example.png)
 
 ```lua
 --accessing a single instance by the nickname CtrlRoomScreen
