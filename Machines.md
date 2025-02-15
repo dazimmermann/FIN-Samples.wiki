@@ -4,10 +4,11 @@
 Factory machines ("buildings") can be turned on and off using Standby mode.  Standby means to halt production, so when Standby is true, the machine is not running and false means it should run.
 
 ```lua
-MyMachine = component.proxy(component.findComponent("AwesomeSinkNickname"))[1]
+MyMachine = component.proxy(component.findComponent("Awesome Sink Nickname"))[1]
 print(MyMachine.standby) --outputs _false_, because standby is off by default when machines are constructed
+
 MyMachine.standby = true
-print(MyMachine.standy) --outputs _true_ because the Lua code changed the standby setting
+print(MyMachine.standby) --outputs _true_ because the Lua code changed the standby setting
 ```
 
 ## Recipes
