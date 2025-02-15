@@ -1,3 +1,6 @@
+Example code to get 
+
+
 ```lua
 trackList = {} --contains a list of all tracks found in the rail network. Uses track hash as index. Only grows, nothing is destroyed.
 hashIndex = {} --hashIndex[i]=hash, used to track what remains to be explored. Items removed as tracks are explored, acting like a FIFO queue
