@@ -1,5 +1,5 @@
 # Overview
-FICSIT Networks (FIN) is a mod for the game Satisfactory factory game that adds computers programmed in Lua to monitor and control in-game factory processes.
+FICSIT Networks (FIN) is a mod for the **Satisfactory** factory game that adds computers programmed in Lua to monitor and control in-game factory processes.
 
 In addition to reading data from machines, Lua code can be used to adjust machine settings, display data vanilla signs as well as displays added to the game via the mod. FIN also allows playesr to design control panels with gauges, buttons, indicator lights, sliders, encoders, and knobs to remotely adjust factory processes. There are also indicator lights and speaker poles that play audio files to inform players of status.
 
