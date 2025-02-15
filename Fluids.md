@@ -10,4 +10,7 @@ function GetTankFill(tank)
 end
 
 tank1 = component.proxy(component.findComponent("Tank1"))[1]
+
+fill, maxcap, flowFill, flowDrain = GetTankFill(tank1)
+
 ```
