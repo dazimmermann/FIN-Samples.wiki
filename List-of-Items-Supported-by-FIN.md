@@ -27,7 +27,7 @@
 * Priority Power Switch
 * Power Storage
 
-#Logistics
+# Logistics
 * Pipeline Pump MK1, MK2
 * Valve
 * (see FICSIT Networks Components for Codeable Splitter & Codeable Merger)
@@ -43,8 +43,17 @@
 * Fluid Buffer
 * Industrial Fluid Buffer
 
-#FICSIT Networks Components
-## Factory Componnents
+# FICSIT Networks Components
+
+## Computer
+* CPU T1 (Lua)
+* Screen Driver
+* Graphical Processing (T1)
+* Graphical Processing (T2)
+* Network Card
+* Internet Card
+
+## Factory Control Items
 * Large Screen
 * Speaker Pole
 * Indicator Pole
@@ -55,7 +64,7 @@
 * Modular Pole Indicator
 * Modular Pole Buzzer Module
 
-#Modular I/O
+## Modular I/O
 * Large Control Panel
 * Large Vertical Control Panel
 * Screen Module
@@ -78,14 +87,6 @@
 * Large Micro Display
 * Big Gauge
 
-#Micro Control Panels
+## Micro Control Panels
 * Micro Control Panel 1-3,6 Point
 * Sizable Panel
-
-#Computer
-* CPU T1 (Lua)
-* Screen Driver
-* Graphical Processing (T1)
-* Graphical Processing (T2)
-* Network Card
-* Internet Card
