@@ -43,6 +43,14 @@
 * Fluid Buffer
 * Industrial Fluid Buffer
 
+# Transport
+* Train Station
+* Freight Platform
+* Fluid Platform
+* Empty Platform
+* Block Signal
+* Path Signal
+
 # FICSIT Networks Components
 
 ## Computer
