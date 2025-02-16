@@ -32,12 +32,12 @@ print(mySCInventory.itemCount) -- outputs 108
 ```
 ### Fluids
 Fluid buffers are slightly different. Since they can only contain a single fluid, the volume in m^3 is available using the fluidcontent parameter.
+
 ![Fluid Buffer UI 112.9](https://github.com/dazimmermann/FIN-Samples/blob/main/images/industrial-fluid-buffer-112.9.png)
 ```lua
 MyIFB = component.proxy("0515C24A468C655E8E0B748374238829")
 print(MyIFB.fluidcontent) --outputs 112.39392852783
 ```
-Notice that the amount reported, though fixed and unchanging, is not identical to the in-game UI which is also fixed and unchanging. Even when the Industrial Fluid Buffer is disconnected from all pipes and left to settle until fill and drain rate are 0, these values may vary by a few m^3. It is not sloshing. Also, fluid buffers have a maximum capacity of 2400, but you will see amounts up to 2-3% over such as 2450.
  
 ## Recipes
 Each machine can report its recipe and the necessary ingredients.  Here how to get the recipe and report on the ingredients for a Manufacturer set to produce Singularity Cells.
@@ -77,16 +77,3 @@ Products
 ========
 Singularity Cell 10
 ```
-
-* Miner MK1-3
-* Smelter
-* Foundry
-* Constructor
-* Assembler
-* Manufacturer
-* Packager
-* Refinery
-* Blender
-* Particle Accelerator
-* Converter
-* Quantum Encoder
