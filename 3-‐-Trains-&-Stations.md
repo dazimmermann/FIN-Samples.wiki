@@ -8,6 +8,9 @@ local station = component.proxy(component.findComponent(classes.TrainPlatform))[
 --from there, we can use the _getTrackGraph()_ function to get all stations and all trains connected by tracks to the original station
 local stations = station:getTrackGraph():getStations()
 local trains = station:getTrackGraph():getTrains()
+```
+
+# Accessing Tracks
  
 ```lua
 trackList = {} --contains a list of all tracks found in the rail network. Uses track hash as index. Only grows, nothing is destroyed.
