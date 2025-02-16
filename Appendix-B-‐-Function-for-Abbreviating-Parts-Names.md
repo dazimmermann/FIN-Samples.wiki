@@ -1,4 +1,4 @@
-# Abbreviations
+# Function for Abbreviating Parts
 
 When displaying many parts such as in a warehouse, it is often necessary to shorten the parts' names to prevent ambiguity. Here are some abbreviations and the code I used to generate abbreviated names for parts.
 
