@@ -71,7 +71,7 @@ Ingredients
 ===========
 Nuclear Pasta 1
 Dark Matter Crystal 20
-Iron Plate 1100
+Iron Plate 100
 Concrete 200
 Products
 ========
