@@ -1,6 +1,6 @@
 # Machine Monitoring and Control
 
-## Turning Machines On/Off Using Standby Mode
+## Standby Mode (On/Off)
 Factory machines ("buildings") can be turned on and off using Standby mode.  Standby means to halt production, so when Standby is true, the machine is not running and false means it should run.  In other words, run = not standby
 
 ```lua
