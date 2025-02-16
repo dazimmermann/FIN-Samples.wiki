@@ -40,7 +40,7 @@ print(MyIFB.fluidcontent) --outputs 112.39392852783
 ```
  
 ## Accessing Recipes
-Each machine can report its recipe and the necessary ingredients.  Here how to get the recipe and report on the ingredients for a Manufacturer set to produce Singularity Cells.
+Each machine can report its recipe and the necessary ingredients.  Here how to get the recipe and report on the ingredients for a Manufacturer, in this case set to produce Singularity Cells.
 
 **Code Sample**
 ```lua
