@@ -127,7 +127,16 @@ NewRecipeName = "Superposition Oscillator"
 if setRecipe(MyQE,NewRecipeName) == true then
     print("Recipe changed to ",MyQE:getRecipe().name)
 else
-   print("Could not find a that recipe")
+    print(NewRecipeName," recipe not found!")
+end
+
+NewRecipeName = "Chocolate Brownies" 
+print("Trying change to ",NewRecipeName)
+
+if setRecipe(MyQE,NewRecipeName) == true then
+    print("Recipe changed to ",MyQE:getRecipe().name)
+else
+    print(NewRecipeName," recipe not found!")
 end
 ```
 
@@ -135,4 +144,6 @@ end
 ```
 Recipe was AI Expansion Server
 Recipe changed to Superposition Oscillator
+Trying change to Chocolate Brownies
+Chocolate Brownies recipe not found! 
 
