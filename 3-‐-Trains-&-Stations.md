@@ -1,4 +1,4 @@
-# Accessing Trains
+# Trains
 Trains, stations, platforms, and tracks are all accessed by connecting a LAN cable to a train station, then accessing them through the station object. All stations and trains connected by tracks will be accessible through the single station attached to the LAN.
 
 ```lua
@@ -10,7 +10,7 @@ local stations = station:getTrackGraph():getStations()
 local trains = station:getTrackGraph():getTrains()
 ```
 
-# Accessing Tracks
+# Tracks
  
 ```lua
 trackList = {} --contains a list of all tracks found in the rail network. Uses track hash as index. Only grows, nothing is destroyed.
