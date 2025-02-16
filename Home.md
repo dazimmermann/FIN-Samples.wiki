@@ -7,6 +7,3 @@ The mod introduces a Network Manager hand-held device players use to inspect obj
 
 # Networking Objects In The Game
 Before anything can be done with FIN, you must build a computer and connect it to other machines in the game using Network Cable. The FIN Network Cable connects to the computer, network poles, and then to individual machines, containers, or other objects. For those having power connectors, the LAN cable typically attaches there. On objects that don't have power connectors, like containers, FIN adds a connector.  Start by building your computer, adding subcomponents, and connecting objects you wish to monitor or control using Network Cable and Network Poles.
-
-# Accessing Game Objects in Lua Code
-Game objects like machines, containers, fluid buffers, switches, signs, trains, and more can be accessed by setting up proxy variables in the Lua code, then reading or setting their values.
