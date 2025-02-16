@@ -103,7 +103,7 @@ Synthetic Power Shard
 Alien Power Matrix
 ```
 # Changing Recipes
-To change recipes you must provide the recipe object to the setRecipe() function of the machine.  You cannot write, "machine:setRecipe("Iron Plate").
+To change recipes you must provide the recipe object to the setRecipe() function of the machine.  You cannot write, _machine:setRecipe("Iron Plate")_, for example.
 
 Here is a function for setting recipes for any machine by name.
 
