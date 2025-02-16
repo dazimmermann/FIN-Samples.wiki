@@ -21,7 +21,42 @@ Machines, containers, fluid buffers, train platforms, generators, and even power
 
 Containers and Fluid Buffers have only one inventory, but each slot is tracked separately since there may be a mix of items in a container. The simplest case is a container with only one type of item in it.
 
+Let's look at a storage container containing 108 leaves.
+![108 Leaves in Container](https://github.com/dazimmermann/FIN-Samples/blob/main/images/container-108-leaves.png)
+```lua
+MySC = component.proxy("DB41A41944BDDBA382295CB0417F96D6")
+local inventories = MySC:getInventories() -- returns table of multiple inventories
+local mySCInventory = inventories[1] -- storage containers only have one inventory, so let's just look at the one
+print(mySCInventory.itemCount) -- outputs 108
 
+```
+Since you may have many containers to inventory, here's a function to return the type of item, the fill, and the total count of items
+
+```lua
+function QuickInventoryOneItemContainer(cont)    
+    local inv = cont:getInventories()[1]
+    local itemtype="-"
+    local fill=0
+    local icount=0
+    local smax=1 --set to 1 instead of 0 so we don't divide by zero below
+
+    for x=0,inv.size-1,1 do  --iterate through all slots in the container
+        local istack = inv:getstack(x) --get each stacks   
+        if (istack.count > 0) then            
+            --print("slot contains",istack.item.type.name)
+            icount = icount + istack.count
+            smax = istack.item.type.max            
+            itemtype = istack.item.type.name
+            --print("Count:",icount, " TotalByStack:",stackcount," ItemType:",itemtype)                                 
+        end                     
+     end --for
+     fill = math.floor(icount/(smax*inv.size)*100)   
+
+     --print(itemtype,icount, fill)
+     --return type of item, # of slots in container, total count of items
+    return itemtype,fill,icount
+end
+```
 
  
 ### Parts
