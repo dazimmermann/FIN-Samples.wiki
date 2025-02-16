@@ -13,13 +13,13 @@ print(MyMachine.standby) --outputs _true_ because the Lua code changed the stand
 MyMachine.standby = false --return machine to default standby status of false (run)
 ```
 
-## Inventories
+## Accessing Inventories
 
 Machines, containers, fluid buffers, train platforms, generators, and even power storage units have inventory. For machines that use recipes to transform input parts into another part, both input and output inventories are maintained separately, and each type of input or output part has its own inventory.
 
 Containers and Fluid Buffers have only one inventory but handle inventory differently. While there are total counts available in both, in containers, each slot is tracked separately since there may be a mix of items. The simplest case is a container with only one type of item in it.
 
-### Parts
+### Inventory of Parts
 Let's look at a storage container containing 108 leaves.
 
 ![108 Leaves in Container](https://github.com/dazimmermann/FIN-Samples/blob/main/images/container-108-leaves.png)
@@ -30,7 +30,7 @@ local mySCInventory = inventories[1] -- storage containers only have one invento
 print(mySCInventory.itemCount) -- outputs 108
 
 ```
-### Fluids
+### Inventory of Fluids
 Fluid buffers are slightly different. Since they can only contain a single fluid, the volume in m^3 is available using the fluidcontent parameter.
 
 ![Fluid Buffer UI 112.9](https://github.com/dazimmermann/FIN-Samples/blob/main/images/industrial-fluid-buffer-112.9.png)
@@ -39,7 +39,7 @@ MyIFB = component.proxy("0515C24A468C655E8E0B748374238829")
 print(MyIFB.fluidcontent) --outputs 112.39392852783
 ```
  
-## Recipes
+## Accessing Recipes
 Each machine can report its recipe and the necessary ingredients.  Here how to get the recipe and report on the ingredients for a Manufacturer set to produce Singularity Cells.
 
 **Code Sample**
