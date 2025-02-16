@@ -109,7 +109,7 @@ Here is a function for setting recipes for any machine by name.
 
 **Code Sample**
 ```lua
-function setRecipe(machine, recipeName)
+function setRecipe(machine, recipeName) --passes the machine object, and a text string of the recipe name
     for _,r in pairs(machine:getRecipes()) do
         if r.name == recipeName then
           machine:setRecipe(r)
