@@ -4,7 +4,7 @@ When displaying many parts such as in a warehouse, it is often necessary to shor
 
 >TODO: This has to be expanded to include parts added to v1.0. Also, does not include any mod parts.
 
-### List of 1,0 parts:
+### List of 1.0 parts:
 
 * Alien Power Matrix
 * Dark Matter Crystal
