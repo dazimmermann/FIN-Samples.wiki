@@ -13,15 +13,15 @@ print(MyMachine.standby) --outputs _true_ because the Lua code changed the stand
 MyMachine.standby = false --return machine to default standby status of false (run)
 ```
 
-## Recipes
-
 ## Inventories
 
-Machines, containers, fluid buffers, train platforms, generators, and even power storage units have inventory. For machines that use recipes to transform input parts into another part, both input and output inventory are maintained separately, and there may be multiple parts for input or output.
+Machines, containers, fluid buffers, train platforms, generators, and even power storage units have inventory. For machines that use recipes to transform input parts into another part, both input and output inventories are maintained separately, and each type of input or output part has its own inventory.
 
-Containers and Fluid Buffers have only one inventory, but each slot is tracked separately since there may be a mix of items in a container. The simplest case is a container with only one type of item in it.
+Containers and Fluid Buffers have only one inventory but handle inventory differently. While there are total counts available in both, in containers, each slot is tracked separately since there may be a mix of items. The simplest case is a container with only one type of item in it.
 
+### Parts
 Let's look at a storage container containing 108 leaves.
+
 ![108 Leaves in Container](https://github.com/dazimmermann/FIN-Samples/blob/main/images/container-108-leaves.png)
 ```lua
 MySC = component.proxy("DB41A41944BDDBA382295CB0417F96D6")
@@ -30,39 +30,16 @@ local mySCInventory = inventories[1] -- storage containers only have one invento
 print(mySCInventory.itemCount) -- outputs 108
 
 ```
-Since you may have many containers to inventory, here's a function to return the type of item, the fill, and the total count of items
-
-```lua
-function QuickInventoryOneItemContainer(cont)    
-    local inv = cont:getInventories()[1]
-    local itemtype="-"
-    local fill=0
-    local icount=0
-    local smax=1 --set to 1 instead of 0 so we don't divide by zero below
-
-    for x=0,inv.size-1,1 do  --iterate through all slots in the container
-        local istack = inv:getstack(x) --get each stacks   
-        if (istack.count > 0) then            
-            --print("slot contains",istack.item.type.name)
-            icount = icount + istack.count
-            smax = istack.item.type.max            
-            itemtype = istack.item.type.name
-            --print("Count:",icount, " TotalByStack:",stackcount," ItemType:",itemtype)                                 
-        end                     
-     end --for
-     fill = math.floor(icount/(smax*inv.size)*100)   
-
-     --print(itemtype,icount, fill)
-     --return type of item, # of slots in container, total count of items
-    return itemtype,fill,icount
-end
-```
-
- 
-### Parts
 ### Fluids
-
+Fluid buffers are slightly different. Since they can only contain a single fluid, the volume in m^3 is available using the fluidcontent parameter.
+![Fluid Buffer UI 112.9](https://github.com/dazimmermann/FIN-Samples/blob/main/images/industrial-fluid-buffer-112.9.png)
+```lua
+MyIFB = component.proxy("0515C24A468C655E8E0B748374238829")
+print(MyIFB.fluidcontent) --outputs 112.39392852783
+```
+Notice that the amount reported, though fixed and unchanging, is not identical to the in-game UI which is also fixed and unchanging. Even when the Industrial Fluid Buffer is disconnected from all pipes and left to settle until fill and drain rate are 0, these values may vary by a few m^3. It is not sloshing. Also, fluid buffers have a maximum capacity of 2400, but you will see amounts up to 2-3% over such as 2450.
  
+## Recipes
 
 
 Machines typically contain a buffer of input parts or fluids and a buffer of output parts and fluids
