@@ -7,7 +7,9 @@ Once a connection is established with a sign, getPrefabSignData() can be used to
 ## Code Sample
 
 ```lua
+--Click on the in-game sign with the Network Manager Tool and review Reflection for the appropriate class to use after the _classes_ in the code below
 local statussign = component.proxy(component.findComponent(classes.Build_StandaloneWidgetSign_Small_C))[1]
+
 
 signdata = statussign:getPrefabSignData() --gets the data on the sign
 signdata:setTextElement("Name","Words You Want") --changes text
