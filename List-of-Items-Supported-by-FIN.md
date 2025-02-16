@@ -32,7 +32,7 @@
 * Valve
 * (see FICSIT Networks Components for Codeable Splitter & Codeable Merger)
 
-#Organization
+# Organization
 * Label Sign (2-4m)
 * Square Sign (0.5-2m)
 * Display Sign
