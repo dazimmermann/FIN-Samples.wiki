@@ -1,1 +1,1 @@
-This wiki and its content were independently developed and is not affiliated with Coffee Stain Studios or FICSIT Networks.
+This wiki and its content were independently developed and is not affiliated with Coffee Stain Studios or FICSIT Networks.  All code provided on this wiki is open source. While not required, if you are redistributing it, a mention of this wiki would be appreciated.
