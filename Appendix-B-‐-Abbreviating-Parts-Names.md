@@ -1,6 +1,41 @@
 # Function for Abbreviating Parts
 
-When displaying many parts such as in a warehouse, it is often necessary to shorten the parts' names to prevent ambiguity. Here are some abbreviations and the code I used to generate abbreviated names for parts.
+When displaying many parts such as in a warehouse, it is often necessary to shorten the parts' names to prevent ambiguity. Here are some abbreviations and the code I used to generate abbreviated names for vanilla production parts.
+
+>TODO: This has to be expanded to include parts added to v1.0. Also, does not include any mod parts.
+
+### List of 1,0 parts:
+
+* Alien Power Matrix
+* Dark Matter Crystal
+* Dark Matter Crystallization (alt)
+* Dark Matter Trap (alt)
+* Dark Matter Residue
+* Diamonds
+** Cloudy Diamonds (alt)
+** Oil-Based Diamonds (alt)
+** Petroleum Diamonds (alt)
+** Pink Diamonds (alt)
+** Turbo Diamonds (alt)
+* Dark Ion Fuel (alt)
+* Excited Photonic Matter
+* Ficsite Ingot
+** Ficsite Ingot - Caterium (alt)
+** Ficsite Ingot - Aluminum (alt)
+* Ficsite Trigon
+* Ficsonium
+* Ficsonium Fuel Rod
+* Instant Plutonium Cell (alt)
+* Ionized Fuel
+* Neural-Quantum Processor
+* Reanimated SAM
+* Rocket Fuel
+* SAM Fluctuator
+* Singularity Cell
+* Superposition Oscillator
+* Synthetic Power Shard
+* Time Crystal
+
 
 ```lua
 Abbreviations = {
