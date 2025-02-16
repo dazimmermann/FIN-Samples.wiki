@@ -1,7 +1,7 @@
 # Accessing Trains
 Trains, stations, platforms, and tracks are all accessed by connecting a LAN cable to a train station, then accessing them through the station object. All stations and trains connected by tracks will be accessible through the single station attached to the LAN.
 
-'''lua
+```lua
 --start by accessing the station connected to the LAN. Using classes since this computer will only need to connect to one station,
 local station = component.proxy(component.findComponent(classes.TrainPlatform))[1]
 
