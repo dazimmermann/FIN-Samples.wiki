@@ -77,3 +77,62 @@ Products
 ========
 Singularity Cell 10
 ```
+# Listing All Recipes
+Each type of machine has a list of recipes it can produce.  Here is how you list them:
+
+**Code Sample**
+```lua 
+
+MyQE = component.proxy(component.findComponent("Quantum Encoder Nickname"))[1]
+
+local AllRecipes = MyQE:getRecipes()
+print("List of Recipes Available\n=========================")
+for _,recipe in pairs(AllRecipes) do
+    print(recipe.name)
+end
+```
+**Output**
+```
+List of Recipes Available
+=========================
+Ficsonium Fuel Rood
+AI Expansion Server
+Neural-Quantum Processor
+Superposition Oscillator
+Synthetic Power Shard
+Alien Power Matrix
+```
+# Changing Recipes
+To change recipes you must provide the recipe object to the setRecipe() function of the machine.  You cannot write, "machine:setRecipe("Iron Plate").
+
+Here is a function for setting recipes for any machine by name.
+
+**Code Sample**
+```lua
+function setRecipe(machine, recipeName)
+    for _,r in pairs(machine:getRecipes()) do
+        if r.name == recipeName then
+          machine:setRecipe(r)
+          return true
+        end
+    end
+    return false
+end
+
+MyQE = component.proxy(component.findComponent("Quantum Encoder Nickname"))[1]
+
+print("Recipe was ",MyQE:getRecipe().name)
+
+NewRecipeName = "Superposition Oscillator"
+if setRecipe(MyQE,NewRecipeName) == true then
+    print("Recipe changed to ",MyQE:getRecipe().name)
+else
+   print("Could not find a that recipe")
+end
+```
+
+**Output**
+```
+Recipe was AI Expansion Server
+Recipe changed to Superposition Oscillator
+
