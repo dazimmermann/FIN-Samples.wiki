@@ -40,9 +40,41 @@ print(MyIFB.fluidcontent) --outputs 112.39392852783
 Notice that the amount reported, though fixed and unchanging, is not identical to the in-game UI which is also fixed and unchanging. Even when the Industrial Fluid Buffer is disconnected from all pipes and left to settle until fill and drain rate are 0, these values may vary by a few m^3. It is not sloshing. Also, fluid buffers have a maximum capacity of 2400, but you will see amounts up to 2-3% over such as 2450.
  
 ## Recipes
+Each machine can report its recipe and the necessary ingredients.  Here how to get the recipe and report on the ingredients for a Manufacturer set to produce Singularity Cells.
 
+```lua
+MyMfg = component.proxy(component.findComponent("Manufacturer Nickname"))[1]
 
-Machines typically contain a buffer of input parts or fluids and a buffer of output parts and fluids
+local MfgRecipe = MyMfg:getRecipe()
+if MfgRecipe == nil then --check if recipe is not set
+    print("No recipe is set")
+else
+    print("Current Recipe is: ",MfgRecipe.name)
+    local ingredients = MfgRecipe:getIngredients()
+    print("Ingredients\n===========")
+    for _, ing in pairs(ingredients) do
+         print(ing.type.name, ing.amount) --outputs "Iron Ingot", 3
+    end
+
+    local products = MfgRecipe:getProducts()
+    print("Products\n========")
+    for _, prod in pairs(products) do
+        print(prod.type.name, prod.amount) --outputs "Iron Plate",2
+    end
+end
+```
+```Outputs:
+Current Recipe is: Singularity Cell
+Ingredients
+===========
+Nuclear Pasta 1
+Dark Matter Crystal 20
+Iron Plate 1100
+Concrete 200
+Products
+========
+Singularity Cell 10
+```
 
 * Miner MK1-3
 * Smelter
