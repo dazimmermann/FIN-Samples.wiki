@@ -42,6 +42,7 @@ Notice that the amount reported, though fixed and unchanging, is not identical t
 ## Recipes
 Each machine can report its recipe and the necessary ingredients.  Here how to get the recipe and report on the ingredients for a Manufacturer set to produce Singularity Cells.
 
+**Code Sample**
 ```lua
 MyMfg = component.proxy(component.findComponent("Manufacturer Nickname"))[1]
 
@@ -63,7 +64,8 @@ else
     end
 end
 ```
-```Outputs:
+**Output**
+```
 Current Recipe is: Singularity Cell
 Ingredients
 ===========
