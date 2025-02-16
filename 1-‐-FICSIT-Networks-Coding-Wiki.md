@@ -1,3 +1,6 @@
+# Accessing Game Objects in Lua Code
+Game objects like machines, containers, fluid buffers, switches, signs, trains, and more can be accessed by setting up proxy variables in the Lua code, then reading or setting their values.
+
 ## Access by Object Classes
 ```lua 
 -- multiple instances of the same class of game object can be placed in table for access
