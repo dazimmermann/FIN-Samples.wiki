@@ -2,41 +2,6 @@
 
 When displaying many parts such as in a warehouse, it is often necessary to shorten the parts' names to prevent ambiguity. Here are some abbreviations and the code I used to generate abbreviated names for vanilla production parts.
 
->TODO: Abbreviations were done in U8. Need to review v1.0 parts and establish abbreviations.
-
-### List of 1.0 parts:
-
-* Alien Power Matrix
-* Dark Matter Crystal
-* Dark Matter Crystallization (alt)
-* Dark Matter Trap (alt)
-* Dark Matter Residue
-* Diamonds
-** Cloudy Diamonds (alt)
-** Oil-Based Diamonds (alt)
-** Petroleum Diamonds (alt)
-** Pink Diamonds (alt)
-** Turbo Diamonds (alt)
-* Dark Ion Fuel (alt)
-* Excited Photonic Matter
-* Ficsite Ingot
-** Ficsite Ingot - Caterium (alt)
-** Ficsite Ingot - Aluminum (alt)
-* Ficsite Trigon
-* Ficsonium
-* Ficsonium Fuel Rod
-* Instant Plutonium Cell (alt)
-* Ionized Fuel
-* Neural-Quantum Processor
-* Reanimated SAM
-* Rocket Fuel
-* SAM Fluctuator
-* Singularity Cell
-* Superposition Oscillator
-* Synthetic Power Shard
-* Time Crystal
-
-
 ```lua
 Abbreviations = {
     {word="Adaptive",abbr="Adap"},
@@ -47,25 +12,35 @@ Abbreviations = {
     {word="Control",abbr="Ctrl"},
     {word="Director",abbr="Dir"},
     {word="Electro",abbr="Elec"},
+    {word="Fluctuator", abbr="Fluct"},
     {word="Generator",abbr="Gen"},
     {word="Industrial",abbr="Ind"},
     {word="Magnetic",abbr="Mag"},
     {word="magnetic",abbr="Mag"}, --special case for electromagnetic
+    {word="Matrix",abbr="Matx"},
     {word="Medicinal", abbr="Med"},
     {word="Modular",abbr="Mod"},
     {word="Nitrogen", abbr="Nitro"},
     {word="Nuclear",abbr="Nuc"},
+    {word="Quantum-Neural", abbr="QuantNeur"},
     {word="Oscillator",abbr="Osc"},
     {word="Packaged",abbr="Pkgd"},
+    {word="Photonic", abbr="Photo"},
     {word="Plutonium", abbr="Plut"},
+    {word="Power", abbr="Pwr"},
     {word="Pressure",abbr="Press"},
+    {word="Processor", abbr="Proc"},
     {word="Propulsion", abbr="Prop"},
-    {word="Residue", abbr="Res"}
+    {word="Reanimated", abbr="ReAnim"},
+    {word="Residue", abbr="Res"},
+    {word="Singularity", abbr="Sing"},
+    {word="Superposition", abbr="SuperPos"},
+    {word="Synthetic",abbr="Synth"}
 }
 
 function Abbreviate(s,max)
     --in Satisfactory, longest item name is 27 characters (electromechanical control rods)
-    --longest single word is 13 (supercomputer)
+    --longest single word is 14 (Quantum-Neural)
 
     --determine the excess length of s
     local excess = string.len(s)-max
@@ -132,3 +107,35 @@ function Abbreviate(s,max)
     return shorts
   end
 ```
+
+### List of 1.0 parts added to abbreviations:
+
+* Alien Power Matrix
+* Dark Matter Crystal
+* Dark Matter Crystallization (alt)
+* Dark Matter Trap (alt)
+* Dark Matter Residue
+* Diamonds
+** Cloudy Diamonds (alt)
+** Oil-Based Diamonds (alt)
+** Petroleum Diamonds (alt)
+** Pink Diamonds (alt)
+** Turbo Diamonds (alt)
+* Dark Ion Fuel (alt)
+* Excited Photonic Matter
+* Ficsite Ingot
+** Ficsite Ingot - Caterium (alt)
+** Ficsite Ingot - Aluminum (alt)
+* Ficsite Trigon
+* Ficsonium
+* Ficsonium Fuel Rod
+* Instant Plutonium Cell (alt)
+* Ionized Fuel
+* Neural-Quantum Processor
+* Reanimated SAM
+* Rocket Fuel
+* SAM Fluctuator
+* Singularity Cell
+* Superposition Oscillator
+* Synthetic Power Shard
+* Time Crystal
