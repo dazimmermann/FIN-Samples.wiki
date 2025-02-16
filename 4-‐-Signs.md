@@ -13,8 +13,10 @@ local statussign = component.proxy(component.findComponent(classes.Build_Standal
 
 signdata = statussign:getPrefabSignData() --gets the data on the sign
 signdata:setTextElement("Name","Words You Want") --changes text
-signdata:setIconElement("Icon",598) -- changes icon (numeric values. 598 is the checkmark)
+signdata:setIconElement("Icon",598) -- changes icon (numeric values. 598 is the checkmark, see link below for list of icon numbers)
 signdata.foreground = {0,1,0,1} --RGBA, changes color (green, here)
 statussign:setPrefabSignData(signdata) --put the signdata back which updates the sign
 ```
 See this [Complete List of Satisfactory Icon Numbers](https://github.com/SyBozzDEV/Satisfactory-Icons/blob/main/icons/all-icons.lua)
+
+# FICSIT Networks Display
