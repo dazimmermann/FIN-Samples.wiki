@@ -21,18 +21,19 @@ One frustration is that the purpose of the inventories can change from building 
 |Quantum Encoder|Input Parts|Output Parts|Overclock parts|
 |Smelter|Input Part|Output Part|Overclock parts|
 |Foundry|Input Parts|Output Part|Overclock parts|
-|Miner MK1|Output Part|N/A|N/A|
-|Miner MK2-3|Output Part|Overclock parts|N/A|
-|Coal Generator|Input Parts|Overclock parts|
-|Fuel Generator|Fuel (x1000)|Overclock parts|N/A|
 |Packager (package)|Input Fluid (x1000)|Output Parts|Overclock parts|
 |Packager (unpackage)|Input Part|Output Fluid (x1000)|Overclock parts|
-|Geothermal|Input Part|Output Part|Overclock parts|
-|Nuclear|Output Waste|Input Part, Water (x1000)|Overclock parts|
+|Miner MK1|Output Part|N/A|N/A|
+|Miner MK2-3|Output Part|Overclock parts|N/A|
+|Biomass Generator|Input Parts|Overclock parts|N/A|
+|Coal Generator|Input Parts|Overclock parts|
+|Fuel Generator|Fuel (x1000)|Overclock parts|N/A|
+|Nuclear Plant|Output Waste|Input Part, Water (x1000)|Overclock parts|
 |Alien Power Augmenter|Input Part|Output Part|Overclock parts|
 |Power Storage|Input Part|Output Part|Overclock parts|
 |Fluid Buffer|N/A*|N/A|N/A|
 |Industrial Fluid Buffer|N/A*|N/A|N/A|
+|Geothermal|N/A|N/A|N/A|
 
 ### Overclock Parts
 Overclock Parts are handled differently from regular game parts. When available, the overclock inventory looks like this:
