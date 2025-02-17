@@ -63,3 +63,5 @@ Fluids in inputs and outputs of machines are handled much like solid items excep
 |Fluid Buffer | Industrial Fluid Buffer|
 
 Meanwhile, fluids in **_fluid buffers_** are reported as m^3, but with a lot of decimal places, so you usually have to format, round, or truncate those numbers when displaying them. This inconsistency across in-game objects often leads to errors when calculating or settings gauge or display readouts in FIN, but is not the fault of FIN. If you get strange numbers always looks for discrepancies like this.
+
+<this page is WIP>
