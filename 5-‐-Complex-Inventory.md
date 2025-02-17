@@ -9,7 +9,7 @@ One frustration is that the purpose of the inventories can change from building 
 
 ## Table of Inventories by Object
 
-|Production Building|getInventories()[1]|getInventories()[2]|getInventories()[3]|
+|**Production Building**|**getInventories()[1]**|**getInventories()[2]**|**getInventories()[3]**|
 |:-------------|:-------------------------|:-------------------------|:-------------------------|
 |Container, Industrial Container|Contents|N/A|N/A|
 |Constructor|Input Part|Output Part|Overclock Parts|
