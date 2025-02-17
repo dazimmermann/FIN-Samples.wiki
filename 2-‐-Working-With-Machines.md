@@ -38,8 +38,10 @@ Fluid buffers are slightly different. Since they can only contain a single fluid
 MyIFB = component.proxy("0515C24A468C655E8E0B748374238829")
 print(MyIFB.fluidcontent) --outputs 112.39392852783
 ```
- 
-For more complex examples of multiple inventories and different types of items in a container, read the Inventory page
+
+Notice that the reported fill amount in the user interface and Lua query of the fluidcontent property vary. Fluids in fluid buffers will change in amount even when there are no pipes connected to them, or the surrounding equipment is no longer adding or removing fluids. This is supposely supposed to represent sloshing, but it never seems to die down over time. While the volume contained in a tank doesn't vary if it is sealed off from outside influences, sloshing does make any sensors measuring levels change, so this appears to be more about simulating sensors than the actual volume of fluid.
+
+For more complex examples of multiple inventories and different types of items in a container, read the [Complex Inventory](https://github.com/dazimmermann/FIN-Samples/wiki/5-%E2%80%90-Complex-Inventory) page
 
 ## Accessing Recipes
 Each machine can report its recipe and the necessary ingredients.  Here how to get the recipe and report on the ingredients for a Manufacturer, in this case set to produce Singularity Cells.
