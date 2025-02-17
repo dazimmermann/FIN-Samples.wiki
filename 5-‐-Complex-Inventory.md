@@ -53,4 +53,8 @@ Overclock Inventory #3
 Stack 2 is empty
 4 Somersloop
 ```
-# Fluids In Machines
+# Fluids Inventories
+
+Fluids in inputs and outputs of machines are handled much like solid items except the quantities are expressed at 1000x their m^3 values on the UI.  For example, if a machine has 50 m^3 of water in its buffer, it is reported as 50000 in inventory. It is being reported in cubic decimeters (dm^3) also known as liters, so you must divide by 1000 to match numbers you see on the user interface of the machine.
+
+Meanwhile, fluids in **_fluid buffers_** are reported as m^3, but with a lot of decimal places, so you usually have to format, round, or truncate those numbers when displaying them. This inconsistency across in-game devices often leads to errors when calculating or settings gauge or display readouts in FIN, but is not the fault of FIN. If you get strange numbers always looks for discrepancies like this.
