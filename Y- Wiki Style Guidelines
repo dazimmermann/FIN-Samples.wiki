@@ -1,0 +1,16 @@
+# Code Style & Metadata
+
+Code samples will be preceded by an H3 (e.g. "### Code Sample")
+
+Lua code samples will be enclosed in code blocks beginning with \`\`\`lua and ending with \`\`\`
+
+Output, if not presented with inline comments in the code, will be preceded in a separate section aftger the code by an H3 (e.g. "### Output")
+
+Diagrams, when needed, should be presented either as graphics or using UTF-8 characters in a code block surrounded by ``` to preserve formatting.
+
+# Capitalization
+
+Machines and generators in the game should be title-case capitalized (e.g. Fuel Generator)
+
+# Terminology
+Items - The individual parts being consumed or produced 
