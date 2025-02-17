@@ -39,7 +39,7 @@ MyIFB = component.proxy("0515C24A468C655E8E0B748374238829")
 print(MyIFB.fluidcontent) --outputs 112.39392852783
 ```
  
-For more complex examples of multiple inventories and different types of items in a container, read the Inventory page
+For more complex examples of multiple inventories and different types of items in a container, read the [Complex Inventory](https://github.com/dazimmermann/FIN-Samples/wiki/5-%E2%80%90-Complex-Inventory) page
 
 ## Accessing Recipes
 Each machine can report its recipe and the necessary ingredients.  Here how to get the recipe and report on the ingredients for a Manufacturer, in this case set to produce Singularity Cells.
