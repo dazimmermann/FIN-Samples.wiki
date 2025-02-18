@@ -59,7 +59,7 @@ One frustration is that the purpose of the inventories at each offset can change
 
 \* Fluid Buffers don't use inventory stacks but instead report fill through the *fluidcontent* property 
 
-### Overclock Items
+## Overclock Items
 Overclock Item inventory is handled differently from regular game items. When available, the overclock inventory looks like this:
 
 |Stack 1|Stack 2|Stack 3|Stack 4|

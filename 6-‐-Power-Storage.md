@@ -11,19 +11,28 @@ Like fluids, energy is a total capacity, and power is the rate of consumption. I
 
 _100MWh / 100MW = 1 hour_
 
-If the power demand is reduced to 50MW, then 100MWh will last twice as long.  
-
-_100MWh / 50MW = 2 hours_
-
 If the power demand is instead doubled to 200MW, then it will last half as long. 
 
 _100MWh / 200MW = 0.5 hours_
 
 Filling Power Storage works the same way but in reverse, accumulating energy at a maximum rate of 100MW. A 100MWh Power Storage unit will fill in 1 hour if given a full 100MW, but will take 2 hours if only 50MW of spare energy generation is available.
 
-# Power Storage Capacity
+>NOTE: Multiple Power Storage units can operate in unison to offer expanded capacity, and the user interface reports percentage time to charge for both an individual unit and for all units on the grid, collectively.  The properties documented here are only reporting one individual Power Storage unit's status. Each unit must be on the LAN or there may be other methods by scanning the power grid connections to find and report on Power Storage units collectively.
 
-If the Power Storage is 10MWh energy, has a maximum capacity of 100MWh, then it is 10% full.
+# Power Storage Properties
+
+Power Storage units provide a number of useful properties you can read to determine what is happening.  Key elements include:
+
+|Properties|Purpose|Units|
+|:---------|:------|:----|
+|powerStore|energy stored|MWh|
+|powerCapacity|Maximum energy stored (always 100MWh)|MWh|
+|powerStorePercent|decimal percentage (0.10 = 10%) of powerStore/powerCapacity|decimal %|
+|powerIn|Instantaneous power incoming (charging), max 100MW|MW|
+|powerOut|Instantaneous power outgoing (discharging)|MW|
+|timeUntilFull|time until reaches 100% charge|seconds
+|timeUntilEmpty|time until reaches 0% charge|seconds|
+|batteryStatus|integer|see table below|  
 
 ### Code Sample
 ```lua
@@ -47,10 +56,10 @@ When fully discharged, the Power Storage reports its timeUntilEmpty as -nan(ind)
 ## Power Storage Battery Status
 
 |Status Code|Meaning|
-|:----:|:----:|
+|:----:|:----|
 |0|No connection|
 |1|Fully Discharged|
-|2|Fully Charged?|
+|2|Fully Charged|
 |3|Charging|
 |4|Discharging|
 
@@ -59,8 +68,13 @@ The *timeUntilFull* and *timeUntilEmpty* properties cannot both have values simu
 Here a handy function to convert seconds to a time string for display. It handles values that are not a nmber or infinity because those can be outputs from *timeUntilFull* or *timeUntilEmpty*.
 ### Sample Code
 ```lua
+--charge/discharge cannot occur simultaneously. When the opposite is happening,
+--time to charge is infinite. When fully discharged, there is a Not a Number 
+--indivisible [nan(ind)] not handled by the game or FIN.
+
 function SecToString(seconds)  
-    if tostring(seconds) == "nan" or tostring(seconds) == "inf" then
+    --handle edge conditions and return displayable text
+    if tostring(seconds) == "-nan(ind)" or tostring(seconds) == "inf" then
         return "--:--:--"
     end
     local hrs = math.floor((seconds % 86400)/3600)
@@ -69,8 +83,9 @@ function SecToString(seconds)
     return string.format("%02d:%02d:%02d",hrs,min,sec) 
 end
 
+--Power Storage has 57:13 before full at the time of run
 print(SecToString(3599))
-print("Until Full: ",SecToString(MyPS.timeUntilFull)) --57:23 in UI
+print("Until Full: ",SecToString(MyPS.timeUntilFull))
 print("Until Empty:",SecToString(MyPS.timeUntilEmpty)) -- inf
 ```
 ### Output
