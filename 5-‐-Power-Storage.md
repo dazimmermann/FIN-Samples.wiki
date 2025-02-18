@@ -63,7 +63,7 @@ When fully discharged, the Power Storage reports its timeUntilEmpty as -nan(ind)
 |3|Charging|
 |4|Discharging|
 
-The *timeUntilFull* and *timeUntilEmpty* properties cannot both have values simultaneously since the Power Storage is either charging or discharging. The time is express in seconds.
+The *timeUntilFull* and *timeUntilEmpty* properties cannot both have values simultaneously since the Power Storage is either charging or discharging. The time is reported in seconds.
 
 Here a handy function to convert seconds to a time string for display. It handles values that are not a nmber or infinity because those can be outputs from *timeUntilFull* or *timeUntilEmpty*.
 ### Sample Code

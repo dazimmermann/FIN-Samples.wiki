@@ -52,3 +52,19 @@ Bridge active? false
 |isSwitchOn|current switch status|true=on, false=off|
 |isBridgeConnected|indicates cable connected to both sides|true=yes, false=no|
 |isBridgeActive|indicates if Bridge is Active*|true=yes, false=no|
+
+Priority Power Switches have no additional controls other than the priority property. The priority can be changed from FIN.
+
+```lua
+MySwitch = component.proxy(component.findComponent("Priority Power Switch Nickname"))[1]
+
+print(MySwitch.priority) --started in undefined group, so value = 0
+MySwitch.priority = 3
+print(MySwitch.priority)
+```
+
+### Output
+```
+0
+3
+```

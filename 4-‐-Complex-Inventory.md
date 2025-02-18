@@ -29,9 +29,9 @@ Inventories = myMachine:getInventories()
 One frustration is that the purpose of the inventories at each offset can change from building to building. For example, on most production buildings inventories[1] is inputs, inventories[2] is outputs, and inventories[3] is overclocking power shards and somersloops. On coal generators, inventories[1] is inputs, but since there is no waste or output, inventories[2] is overclocking items. Other variations are listed in the table below.
 
 
-## Table of Inventories by Object
+## Table of Inventories by Building
 
-|**Production Building**|**Inventories[1]**|**Inventories[2]**|**Inventories[3]**|
+|**Building**|**Inventories[1]**|**Inventories[2]**|**Inventories[3]**|
 |:-------------|:-------------------------|:-------------------------|:-------------------------|
 |Alien Power Augmenter|Input|Output|Overclock|
 |Assembler|Input|Output|Overclock|
