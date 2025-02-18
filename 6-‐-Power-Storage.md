@@ -21,7 +21,7 @@ _100MWh / 200MW = 0.5 hours_
 
 Filling Power Storage works the same way but in reverse, accumulating energy at a maximum rate of 100MW. A 100MWh Power Storage unit will fill in 1 hour if given a full 100MW, but will take 2 hours if only 50MW of spare energy generation is available.
 
-# Reading Power Storage Capacity
+# Power Storage Capacity
 
 If the Power Storage is 10MWh energy, has a maximum capacity of 100MWh, then it is 10% full.
 
