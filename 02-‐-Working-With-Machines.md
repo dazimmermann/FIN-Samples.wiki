@@ -22,7 +22,7 @@ Containers and Fluid Buffers have only one inventory but handle inventory differ
 ### Inventory of Parts
 Let's look at a storage container containing 108 leaves.
 
-![108 Leaves in Container](https://github.com/dazimmermann/FIN-Samples/blob/main/images/container-108-leaves.png)
+![108 Leaves in Container](/images/container-108-leaves.png)
 ```lua
 MySC = component.proxy("DB41A41944BDDBA382295CB0417F96D6")
 local inventories = MySC:getInventories() -- returns table of multiple inventories
@@ -33,7 +33,7 @@ print(mySCInventory.itemCount) -- outputs 108
 ### Inventory of Fluids
 Fluid buffers are slightly different. Since they can only contain a single fluid, the volume in m^3 is available using the fluidcontent parameter.
 
-![Fluid Buffer UI 112.9](https://github.com/dazimmermann/FIN-Samples/blob/main/images/industrial-fluid-buffer-112.9.png)
+![Fluid Buffer UI 112.9](/images/industrial-fluid-buffer-112.9.png)
 ```lua
 MyIFB = component.proxy("0515C24A468C655E8E0B748374238829")
 print(MyIFB.fluidcontent) --outputs 112.39392852783

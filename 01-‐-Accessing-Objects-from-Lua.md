@@ -3,7 +3,7 @@ Game objects like machines, containers, fluid buffers, switches, signs, trains, 
 
 You will need to make a FICSIT Networks Network Manager device in the Equipment Workshop, and add it to your hand-tools.
 
-![FIN Network Manager Tool](https://github.com/dazimmermann/FIN-Samples/blob/main/images/Network-Manager-Tool.png)
+![FIN Network Manager Tool](/images/Network-Manager-Tool.png)
 
 *FIN Network Manager Tool*
 
@@ -19,7 +19,7 @@ MyScreen = component.proxy(component.findComponent(classes.Screen))[1]
 ## Access by UUID
 The UUID is a universally unique ID assigned by the game to each item that can be viewed using the FIN Network Manager Tool. When viewing it looks like this:
 
-![Nickname Example](https://github.com/dazimmermann/FIN-Samples/blob/main/images/Nickname-Example.png)
+![Nickname Example](/images/Nickname-Example.png)
 
 ```lua
 ---accessing a single instance using the UUID obtained by selecting the object with the Network Manager tool
