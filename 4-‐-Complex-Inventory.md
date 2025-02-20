@@ -35,20 +35,20 @@ One frustration is that the purpose of the inventories at each offset can change
 |:-------------|:-------------------------|:-------------------------|:-------------------------|
 |Alien Power Augmenter|Input|Output|Overclock|
 |Assembler|Input|Output|Overclock|
-|Biomass Generator|Input|Overclock|N/A|
+|Biomass Generator|Input|Overclock|-|
 |Blender|Input & Fluids|Output|Overclock|
-|Coal Generator|Input|Overclock|
+|Coal Generator|Input|Overclock|-|
 |Constructor|Input|Output|Overclock|
-|Container, Industrial Container|Contents|N/A|N/A|
+|Container, Industrial Container|Contents|-|-|
 |Converter|Input|Output|Overclock|
-|Fluid Buffer|N/A*|N/A|N/A|
+|Fluid Buffer|-*|-|-|
 |Foundry|Input|Output|Overclock|
-|Fuel Generator|Fuel (x1000)|Overclock|N/A|
-|Geothermal|N/A|N/A|N/A|
-|Industrial Fluid Buffer|N/A*|N/A|N/A|
+|Fuel Generator|Fuel (x1000)|Overclock|-|
+|Geothermal|-|-|-|
+|Industrial Fluid Buffer|-*|-|-|
 |Manufacturer|Input|Output|Overclock|
-|Miner MK1|Output|N/A|N/A|
-|Miner MK2-3|Output|Overclock|N/A|
+|Miner MK1|Output|-|-|
+|Miner MK2-3|Output|Overclock|-|
 |Nuclear Plant|Output Waste|Input, Water (x1000)|Overclock|
 |Packager (package)|Input Fluid (x1000)|Output|Overclock|
 |Packager (unpackage)|Input|Output Fluid (x1000)|Overclock|
@@ -56,6 +56,8 @@ One frustration is that the purpose of the inventories at each offset can change
 |Power Storage|Input|Output|Overclock|
 |Quantum Encoder|Input|Output|Overclock|
 |Smelter|Input|Output|Overclock|
+|Drone Port|Outgoing|Incoming|Fuel|
+|Truck Dock|Contents|Fuel|-|
 
 \* Fluid Buffers don't use inventory stacks but instead report fill through the *fluidcontent* property 
 
@@ -110,6 +112,58 @@ Overclock Inventory #3
 Stack 2 is empty
 4 Somersloop
 ```
+# Inventory in Nuclear Plants
+
+Nuclear Plants reverse the inventories with inventories[1] being the output (waste) item and inventories[2] being the inputs.  inventories[3] is still the overclock inventory.
+
+![Nuclear Plant Inventory](https://github.com/dazimmermann/FIN-Samples/blob/main/images/inventory-nuclear-plant.png)
+
+# Normalizing Inventory
+This is entirely optional, but to make all buildings conform to the same table offsets for the different types of inventories, here is some code that will return a revised Inventories table with inputs always at offset 1, outputs at offset 2 and overclock parts or fuel at offset 3. This may mean some inventories are nil, but it means you can use consistent code elsewhere without having to investigate how each building works.
+
+```lua
+function NormalizeInv(building) --returns normalized inventory positions
+    local Inventories = building:getInventories() -- returns table of Inventories
+    local shortname = string.sub(building.internalName,7,string.find(building.internalName,"_C")-1)
+
+    local inputinv=nil --used whenever input/output inventory is all in one buffer (containers, truck dock)
+    local outputinv = nil --not used if input/output inventory is all in one buffer
+    local clockinv = nil --clockinv also doubles as fuel inventory for transportation buildings
+
+    if shortname == "PipeStorageTank" or shortname == "IndustrialTank" or shortname == "GeneratorGeoThermal" then
+        --type no inventory at all
+        --return nil --these buildings have no inventories
+    elseif shortname == "StorageContainerMk1" or shortname == "StorageContainerMk2" or shortname == "MinerMK1" then
+        --type Output only (or container contents)      
+        outputinv = Inventories[1]        
+    elseif shortname == "MinerMk2" or shortname == "MinerMk3" then
+        --type Output + Clock
+        outputinv = Inventories[1]        
+        clockinv = Inventories[2]
+    elseif shortname == "GeneratorBiomass_Automated" or shortname == "GeneratorCoal" or shortname == "GeneratorFuel" or shortname == "TruckStation" then
+       --type Input + Clock 
+        inputinv = Inventories[1]
+        clockinv = Inventories[2]
+    elseif shortname == "GeneratorNuclear" or shortname == "DroneStation" then
+        --type Output + Input + Clock
+        inputinv = Inventories[2]
+        outputinv = Inventories[1]
+        clockinv = Inventories[3]
+    else --all other buildings use normalized offsets already
+        inputinv = Inventories[1]
+        outputinv = Inventories[2]
+        clockinv = Inventories[3]
+    end --if
+    local norminv = {}
+    norminv[1]=inputinv
+    norminv[2]=outputinv
+    norminv[3]=clockinv
+    
+    return norminv
+end
+```
+
+
 # Fluids Inventories
 
 Fluids in inputs and outputs of machines are handled like solid items except the quantities are expressed at 1000x their m³ values on the UI.  For example, if a machine has 50m³ of water in its buffer, it is reported as 50000 in inventory. It is being reported in cubic decimeters (dm³) also known as liters, so you must divide by 1000 to match m³ numbers you see on the user interface of the machine.
@@ -119,13 +173,5 @@ Fluids in inputs and outputs of machines are handled like solid items except the
 |Fluid Buffer | Industrial Fluid Buffer|
 
 Meanwhile, fluids in **_fluid buffers_** are reported using the MyBuilding.fluidcontent() property in m³ but with many decimal places. You usually have to format, round, or truncate those numbers when displaying them. This inconsistency across in-game objects can lead to errors when calculating or settings gauges or display readouts in FIN. If you get strange numbers always look for unit discrepancies.
-
-# Inventory in Nuclear Plants
-
-Nuclear Plants reverse the inventories with inventories[1] being the output (waste) item and inventories[2] being the inputs.  inventories[3] is still the overclock inventory.
-
-![Nuclear Plant Inventory](https://github.com/dazimmermann/FIN-Samples/blob/main/images/inventory-nuclear-plant.png)
-
-
 
 
