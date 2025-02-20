@@ -3,7 +3,7 @@ Game objects like machines, containers, fluid buffers, switches, signs, trains, 
 
 You will need to make a FICSIT Networks Network Manager device in the Equipment Workshop, and add it to your hand-tools.
 
-![FIN Network Manager Tool](https://github.com/dazimmermann/FIN-Samples/blob/main/images/Network Manager Tool.png)
+![FIN Network Manager Tool](https://github.com/dazimmermann/FIN-Samples/blob/main/images/Network-Manager-Tool.png)
 
 ## Access by Object Classes
 ```lua 
