@@ -22,7 +22,7 @@ Containers and Fluid Buffers have only one inventory but handle inventory differ
 ### Inventory of Parts
 Let's look at a storage container containing 108 leaves.
 
-![108 Leaves in Container](/images/container-108-leaves.png)
+![108 Leaves in Container](images/container-108-leaves.png)
 ```lua
 MySC = component.proxy("DB41A41944BDDBA382295CB0417F96D6")
 local inventories = MySC:getInventories() -- returns table of multiple inventories
@@ -33,7 +33,7 @@ print(mySCInventory.itemCount) -- outputs 108
 ### Inventory of Fluids
 Fluid buffers are slightly different. Since they can only contain a single fluid, the volume in m^3 is available using the fluidcontent parameter.
 
-![Fluid Buffer UI 112.9](/images/industrial-fluid-buffer-112.9.png)
+![Fluid Buffer UI 112.9](images/industrial-fluid-buffer-112.9.png)
 ```lua
 MyIFB = component.proxy("0515C24A468C655E8E0B748374238829")
 print(MyIFB.fluidcontent) --outputs 112.39392852783
@@ -41,7 +41,7 @@ print(MyIFB.fluidcontent) --outputs 112.39392852783
 
 Notice that the reported fill amount in the user interface and Lua query of the fluidcontent property vary. Fluids in fluid buffers will change in amount even when there are no pipes connected to them, or the surrounding equipment is no longer adding or removing fluids. This is supposely supposed to represent sloshing, but it never seems to die down over time. While the volume contained in a tank doesn't vary if it is sealed off from outside influences, sloshing does make any sensors measuring levels change, so this appears to be more about simulating sensors than the actual volume of fluid.
 
-For more complex examples of multiple inventories and different types of items in a container, read the [Complex Inventory](https://github.com/dazimmermann/FIN-Samples/wiki/5-%E2%80%90-Complex-Inventory) page
+For more complex examples of multiple inventories and different types of items in a container, read the [Complex Inventory](05-%E2%80%90-Complex-Inventory) page
 
 ## Accessing Recipes
 Each machine can report its recipe and the necessary ingredients.  Here how to get the recipe and report on the ingredients for a Manufacturer, in this case set to produce Singularity Cells.

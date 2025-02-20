@@ -19,7 +19,7 @@ MyScreen = component.proxy(component.findComponent(classes.Screen))[1]
 ## Access by UUID
 The UUID is a universally unique ID assigned by the game to each item that can be viewed using the FIN Network Manager Tool. When viewing it looks like this:
 
-![Nickname Example](/images/Nickname-Example.png)
+![Nickname Example](images/Nickname-Example.png)
 
 ```lua
 ---accessing a single instance using the UUID obtained by selecting the object with the Network Manager tool

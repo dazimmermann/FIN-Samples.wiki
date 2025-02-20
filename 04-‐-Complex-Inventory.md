@@ -116,7 +116,7 @@ Stack 2 is empty
 
 Nuclear Plants reverse the inventories with inventories[1] being the output (waste) item and inventories[2] being the inputs.  inventories[3] is still the overclock inventory.
 
-![Nuclear Plant Inventory](https://github.com/dazimmermann/FIN-Samples/blob/main/images/inventory-nuclear-plant.png)
+![Nuclear Plant Inventory](images/inventory-nuclear-plant.png)
 
 # Normalizing Inventory
 This is entirely optional, but to make all buildings conform to the same table offsets for the different types of inventories, here is some code that will return a revised Inventories table with inputs always at offset 1, outputs at offset 2 and overclock parts or fuel at offset 3. This may mean some inventories are nil, but it means you can use consistent code elsewhere without having to investigate how each building works.
@@ -168,7 +168,7 @@ end
 
 Fluids in inputs and outputs of machines are handled like solid items except the quantities are expressed at 1000x their m³ values on the UI.  For example, if a machine has 50m³ of water in its buffer, it is reported as 50000 in inventory. It is being reported in cubic decimeters (dm³) also known as liters, so you must divide by 1000 to match m³ numbers you see on the user interface of the machine.
 
-| ![Fluid Buffer](https://github.com/dazimmermann/FIN-Samples/blob/main/images/buildings/fluid-buffer_256.png) | ![Industrial Fluid Buffer](https://github.com/dazimmermann/FIN-Samples/blob/main/images/buildings/industrial-fluid-buffer_256.png) |
+| ![Fluid Buffer](images/buildings/fluid-buffer_256.png) | ![Industrial Fluid Buffer](images/buildings/industrial-fluid-buffer_256.png) |
 |---------------------------------------|----------------------------------------|
 |Fluid Buffer | Industrial Fluid Buffer|
 
