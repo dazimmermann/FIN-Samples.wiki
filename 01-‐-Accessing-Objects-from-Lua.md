@@ -33,4 +33,28 @@ To use this method, you must first use the Network Manager and click on the obje
 --accessing a single instance by the nickname CtrlRoomScreen
 MyAwesomeSink = component.proxy(component.findComponent("Awesome Sink Nickname"))[1]
 ```
+# Accessing Properties and Functions
+Once you've created a proxy for an object, you can read and set various properties and call functions from Lua. These are documented in the built-in Reflection viewer in FIN, but many are highlighted iin this wiki.
+
+When referencing properties, use the dot (.) to separate the object from the property.  When calling functions, you must use the colon (:) to separate the object and the function being called.
+
+Code Sample
+```lua
+MyObject = component.proxy(<UUID>)
+--accessing a property of MyObject
+print(MyObject.standby) --note the dot before standby, which is a property
+
+--if the property is read/write, you also use the dot
+MyObject.standby = true
+
+--accessing a function
+--function names usually start with verbs like get or set 
+--and require parenthesis() after the function name
+local thiscolor = MyObject:getColor()) -- note colon : before getColor()
+print(thiscolor.r, thiscolor.g, thiscolor.b)  --rgb are properties of thiscolor
+
+--functions may require parameters to be included inside the parenthesis
+local newcolor = {1,0,1,1} --purple
+MyObject.setColor(1,newcolor) --several parameters may be needed in correct order
+```
 

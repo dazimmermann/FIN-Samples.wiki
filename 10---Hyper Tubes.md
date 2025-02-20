@@ -1,8 +1,8 @@
 # Hyper Tubes
 
-Hyper Tube Entrances can be attached to the LAN. The Reflect documentation shows they inherit a standby property, but it has no effect on them.  Power must be turned off with a switch.
+Hyper Tube Entrances can be attached to the LAN. The Reflect documentation shows they inherit a standby property, but it has no effect on them. Power must be turned off with a switch.
 
-Although functions exist to alter setPotential() and setProductionBoost(), setting values above or below 1.0 have no apparent effect on the performance of the Hyper Tube entrance.
+Although functions exist to alter setPotential() and setProductionBoost(), setting values above or below 1.0 do not alter the speed of the player through the entrance. In other words, you can't build a hyper tube cannon by altering the potential or production boost in FIN.
 
 ## Triggers
 There are two triggers that can be monitored called PlayerEntered() and PlayerExited()
@@ -11,6 +11,9 @@ There are two triggers that can be monitored called PlayerEntered() and PlayerEx
 |:------|:--------|
 |PlayerEntered()|Fires when player enters the Hyper Tube Entrance|
 |PlayerExited()|Fires when player exits the Hyper Tube Entrance | 
+
+## Code Sample
+Here's a code sample of the event triggers in action which changes the color of an indicator pole according to entry vs exit. 
 
 ```lua
 MyHTE = component.proxy(component.findComponent("Hyper Tube Nickname"))[1]
