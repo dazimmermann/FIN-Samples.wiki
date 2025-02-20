@@ -5,6 +5,8 @@ You will need to make a FICSIT Networks Network Manager device in the Equipment 
 
 ![FIN Network Manager Tool](https://github.com/dazimmermann/FIN-Samples/blob/main/images/Network-Manager-Tool.png)
 
+*Network Manager Tool*
+
 ## Access by Object Classes
 ```lua 
 -- multiple instances of the same class of game object can be placed in table for access
