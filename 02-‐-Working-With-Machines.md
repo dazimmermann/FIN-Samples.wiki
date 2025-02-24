@@ -152,4 +152,6 @@ Recipe was AI Expansion Server
 Recipe changed to Superposition Oscillator
 Trying change to Chocolate Brownies
 Chocolate Brownies recipe not found! 
+```
 
+In addition, Reflection can reveal properties and functions of mod buildables. Look for mod items in Reflection for more information.

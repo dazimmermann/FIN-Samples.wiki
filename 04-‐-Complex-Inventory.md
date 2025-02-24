@@ -136,7 +136,8 @@ function NormalizeInv(building) --returns normalized inventory positions
     elseif shortname == "StorageContainerMk1" or shortname == "StorageContainerMk2" or shortname == "MinerMK1" then
         --type Output only (or container contents)      
         outputinv = Inventories[1]        
-    elseif shortname == "MinerMk2" or shortname == "MinerMk3" then
+    elseif shortname == "MinerMk2" or shortname == "MinerMk3" or shortname == "WaterPump" then
+        --Note: waterpump is water extractor
         --type Output + Clock
         outputinv = Inventories[1]        
         clockinv = Inventories[2]
