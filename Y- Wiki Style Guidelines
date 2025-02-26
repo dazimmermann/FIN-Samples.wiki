@@ -1,22 +1,59 @@
+# Scope
+
+Don't recreate content already published at the official Satifactory Wiki. Instead, reference it with links, when appropriate.
+
+Reflection shows many inherited properties and functions, many of which are of limited or possibly no use in FIN programming. In some cases, this reference may not touch on useful ones. It's not intended to be exhaustive.
+
 # Code Style & Metadata
 
-* Code samples will be preceded by an H3 (e.g. "### Code Sample")
+* All code must be tested and posted so that it can be copied and pasted into the computer and run without errors as long as the user creates the objects and updates the objects' nicknames or UUIDs in the code.
 
-* Lua code samples will be enclosed in code blocks beginning with \`\`\`lua and ending with \`\`\`
+* Code samples must be posted in code blocks surrounded by a code fence (i.e. three grave marks or back tick found on the same key as ~). Add "lua" immediately after the opening grave marks to let Github know what language to color code like this:
+    ````
+    ```lua
+     --my code sample goes here
 
-* Output, if not presented with inline comments in the code, will be preceded in a separate section aftger the code by an H3 (e.g. "### Output")
+    ```
+    ````
+* Each code block should be preceded by an H3 (e.g. "### Code Sample")
 
-* Diagrams, when needed, should be presented either as graphics or using UTF-8 characters in a code block surrounded by ``` to preserve formatting.
+* Output, if not presented with inline comments in the code, will be preceded in a separate code block following the code preceded with "### Output"
 
-* Italicize references to funcions or properties outside of code blocks 
+* Diagrams, when needed, should be presented either as graphics or using UTF-8 characters in a code block surrounded by a code block to preserve formatting.
 
-# Capitalization
+* Italicize references to funcions or properties mentioned in text outside of code blocks 
 
-Machines and generators in the game should be title-case capitalized (e.g. Fuel Generator)
+# Grammar & Spelling
+
+Misspelled words lead to mispelled variables which lead to coding errors. Please check spelling in your prose as well as within your code and comments.
+
+To be seen as a person with the right answers, you can't use the wrong words. Some common mistakes:
+
+* brake - a device for slowing down. Trains brake to slow down. The explorer has a handbrake.
+* break - to malfunction or take time away. Nobelisks break rocks. FICSIT prohibits taking a break.
+* their - Owned by a group of people or something. It is *their* computer.
+* there - It is over *there*. (a place)
+* they're - A contraction of "they are". The ' stands in for missing letters. *They're* almost done.
+* than - A comparison. This is bigger *than* that
+* then - A time.  We do this, *then* we do that
+* to - A direction. We went *to* school.
+* too - Means also, very. It's too cold. I want to go, too.
+
+Use e.g. (exempli gratia) to mean "for example" when there may be other examples not listed. Use i.e. (id est) to mean "that is" or "in other words" in situations where you're using brief terms but they imply a more complex but specific thing. To illustrate: Readers appreciate punctuation marks (e.g. comma, period). If you overclock with three shards, the machine will run at maximum speed (i.e. 250%).
+
+Game objects should be title-case capitalized (e.g. Fuel Generator) just like they appear in the SF Build menu.
+
 
 # Terminology
-Items - The individual parts being consumed or produced
+Whenever possible the following terms should be used to ensure consistency. Most are textbook definitions from programming and not FIN-specific terms.
 
-Functions - aka methods
-
-Properties - aka parameters
+|Term|Definition|
+|:-----|:-----|
+|Event|indicator that a particular condition or situation has occurred. (e.g. player exiting a hyper tube, or a mouse click while hovering over a FIN screen)|
+|Function|a.k.a. methods, return values or tables of values from operations done on object properties|
+|Index|a unique value that specifies one element of a table or array|
+|Item|The individual parts being consumed or produced|
+|Nick|Abbreviation for nickname, a friendly name for objects before they are 
+|Parameter|the values passed into a function or references to particular table indexes|
+|Property|individual data elements tracked by the game and intrinsic to the object|
+|Sender|The object that is responsible for creating an event

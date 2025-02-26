@@ -16,6 +16,6 @@ signdata:setIconElement("Icon",598) -- changes icon (numeric values. 598 is the 
 signdata.foreground = {0,1,0,1} --RGBA, changes color (green, here)
 statussign:setPrefabSignData(signdata) --put the signdata back which updates the sign
 ```
-See this [Complete List of Satisfactory Icon Numbers](https://github.com/SyBozzDEV/Satisfactory-Icons/blob/main/icons/all-icons.lua)
+See this [Complete List of Satisfactory Icon Numbers](https://github.com/SyBozzDEV/Satisfactory-Icons/blob/main/icons/part-equipment.lua)
 
 # FICSIT Networks Display
