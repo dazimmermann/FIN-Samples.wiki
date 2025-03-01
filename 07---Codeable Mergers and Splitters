@@ -1,5 +1,16 @@
 # Codeable Mergers and Splitters
 
-The vanilla Splitter, Smart Splitter, Programmable Splitter, and Merger cannot be accessed using FIN. The mod comes with new buildable items called Codeable Merger and Codeable Splitter to overcome this.
+The vanilla Splitter, Smart Splitter, Programmable Splitter, and Merger cannot be accessed using FIN. The mod comes with two new buildable items called Codeable Merger and Codeable Splitter to overcome this. If you build these and feel items into and out of them with belts, **they will do nothing** without Lua programming.  
 
-## Codeable Splitters
+Before using these, you must learn about [senders and events](13---Events.md).
+
+At the moment an item arrives at an input, an event is created, but if your code loops and there is not an event or if items are already stacked up at an input at the time you initiate your listener, there will be no new event trigger.
+
+## Codeable Splitter
+
+Codeable Splitters receive from one input, and you get an event that tells you what part arrived. You know when you have to cause an item to transfer and which way to send it if you are trying to make parts split by ratios or type, but since no events occur after a part is already at the input.
+
+
+## Codeable Merger
+
+Codeable Mergers are more challenging because you get 
