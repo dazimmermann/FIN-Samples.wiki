@@ -55,6 +55,7 @@ One frustration is that the purpose of the inventories at each offset can change
 |Particle Accelerator|Input|Output|Overclock|
 |Power Storage|Input|Output|Overclock|
 |Quantum Encoder|Input|Output|Overclock|
+|Refinery|Input|Output|Overclock|
 |Smelter|Input|Output|Overclock|
 |Drone Port|Outgoing|Incoming|Fuel|
 |Truck Dock|Contents|Fuel|-|
